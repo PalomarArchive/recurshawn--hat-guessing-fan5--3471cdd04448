@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The proper hat guessing number of the 5-vertex fan is 7"
+  description: >-
+    A Lean 4 proof that the proper hat guessing number of the 5-vertex fan K1 + P4 (the gem) is
+    7. Adriaensen et al. (arXiv:2603.04909, Table 1) give only 5 <= HG_P <= 7. The lower bound is
+    an explicit 7-colour winning strategy, checked by the kernel on every proper colouring. The
+    upper bound is the counting argument of Lemma 1.2 of the paper, formalised for 8 colours.
+  authors:
+    - "Shawn Pereira"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shawn Pereira"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "91A43"]
+
+sources:
+  - title: "The proper hat guessing number of the 5-vertex fan is 7 (an explicit 7-colour winning strategy, presented here)"
+    type: original-proof
+    relationship: other
+    note: >-
+      The 7-colour strategy is new and was found with a SAT solver. It closes the gap left in
+      Table 1 of arXiv:2603.04909.
+  - title: "Hat guessing with proper colorings"
+    authors:
+      - "Sam Adriaensen"
+      - "Peter Bentley"
+      - "Anurag Bishnoi"
+      - "Wouter Cames van Batenburg"
+      - "Michael Kreiger"
+      - "Lars van der Kuil"
+      - "Saptarshi Mandal"
+      - "Anurag Ramachandran"
+      - "James Tuite"
+    id: "arXiv:2603.04909"
+    type: "paper"
+    location: "https://arxiv.org/abs/2603.04909"
+    relationship: "background"
+    note: >-
+      Defines the proper hat guessing number and gives 5 <= HG_P <= 7 for the 5-fan in Table 1.
+      The upper bound formalised here is its Lemma 1.2, HG_P(G) <= n + chi(G) - 1.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2603.04909/ProperHatGuessing.lean"
+    relationship: "other"
+    note: "The definitions Strategy, Strategy.IsWinning and properHatGuessingNumber are copied verbatim from this file."
+
+status:
+  scope: >-
+    Fully formalised: properHatGuessingNumber fan5 = 7, with properHatGuessingNumber the sSup of
+    the numbers of colours with a winning strategy, as in formal-conjectures. The upper bound is
+    proved for arbitrary strategies. The 7-colour strategy is given as lookup tables and checked by
+    `decide +kernel`; there is no native_decide.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Claude Opus"]
+      framework: "Claude Code"
+      tool_setup: >-
+        An AI agent wrote the Lean proof and the SAT-based strategy search
+        (computation/find_and_check_strategy.py) with little human steering. The human checked
+        the final result.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The strategy was found by a SAT solver, restricted to strategies that commute with the colour
+    maps x -> 6x + t (mod 7). The Lean file checks it on all proper colourings by kernel
+    evaluation, so the symmetry restriction is not part of the trusted argument.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was checked against Table 1 of arXiv:2603.04909 and the formal-conjectures
+    definitions. The lemma fan5_adj_iff lists the seven edges of the graph so it can be checked by
+    eye. The search script also checks the strategy exhaustively in Python. No external
+    mathematical review.
+
+alignment:
+  namespace: "HatGuessingFan5"
+  statements:
+    - source: "arXiv:2603.04909, Table 1, 5-Fan entry (5 <= HG_P <= 7)"
+      lean: "HatGuessingFan5.properHatGuessingNumber_fan5"
+      module: "Challenge"
+      status: "proved"
+      note: "Settles the entry: the value is 7."
+
+acknowledgements: "Mathlib. Definitions from Google DeepMind's formal-conjectures repository."
